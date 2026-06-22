@@ -12,8 +12,8 @@ services:
     ports:
       - "8050:8050"
     environment:
-      MONGO_DB_URI: mongodb://admin:secret@mongo:27017/?authSource=admin&directConnection=true
-      MONGO_DB_NAME: travel-agent
+      MONGO_DB_URI: ${MONGO_DB_URI:-mongodb://admin:change-me@mongo:27017/?authSource=admin&directConnection=true}
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-travel-agent}
       CARS_MCP_URL: http://cars-mcp-server:8011/
       FLIGHTS_MCP_URL: http://flights-mcp-server:8021/
       HOTELS_MCP_URL: http://hotels-mcp-server:8031/
@@ -48,7 +48,7 @@ services:
     ports:
       - "8021:8021"
     environment:
-      FLIGHTS_API_BASE_URI: http://flights-microserivce:8020
+      FLIGHTS_API_BASE_URI: http://flights-microservice:8020
     depends_on:
       - flights-microservice
   flights-microservice:
@@ -77,5 +77,5 @@ services:
       - "27017:27017"
     environment:
       MONGODB_INITDB_DATABASE: travel-agent
-      MONGODB_INITDB_ROOT_USERNAME: admin
-      MONGODB_INITDB_ROOT_PASSWORD: secret
+      MONGODB_INITDB_ROOT_USERNAME: ${MONGODB_INITDB_ROOT_USERNAME:-admin}
+      MONGODB_INITDB_ROOT_PASSWORD: ${MONGODB_INITDB_ROOT_PASSWORD:-change-me}

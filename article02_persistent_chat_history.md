@@ -138,7 +138,7 @@ services:
     environment:
       MONGO_INITDB_DATABASE: travel-agent-chat
       MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: secret
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_INITDB_ROOT_PASSWORD:-change-me}
 ```
 
 To automatically start MongoDB as a Docker container using Docker Compose, I also added a dependency on
@@ -157,7 +157,7 @@ Whenever a user interacts with the agent, the chat history is persisted in Mongo
 Let's look at the MongoDB collection where chat history is stored:
 
 ```bash
-$ mongosh -u admin -p secret localhost:27017
+$ mongosh -u admin -p change-me localhost:27017
 ...
 test> use travel-agent-chat
 travel-agent-chat> db.ai_chat_memory.find()

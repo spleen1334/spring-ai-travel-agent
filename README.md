@@ -1,4 +1,8 @@
-# 📦 Spring AI Travel Agent
+# Spring AI Travel Agent
+
+Personal learning archive for a Spring AI travel booking assistant built with MCP-enabled microservices and a React chat UI.
+
+> Attribution: original project and MIT license are preserved for Dominik Cebula's Spring AI Travel Agent sample. This copy is published as a learning project under the existing MIT license.
 
 ![logo.png](docs/logo.png)
 
@@ -129,6 +133,19 @@ The AI agent has access to the following tools exposed by MCP servers:
 - Docker / Docker Compose
 - AWS account with Bedrock access (Claude Opus 4.5 model enabled)
 - AWS credentials configured (`~/.aws/credentials` or environment variables)
+
+### Configuration and secrets
+
+Do not commit AWS credentials, `.env` files, or real database credentials. The committed MongoDB values are local demo defaults and can be overridden:
+
+```bash
+export MONGODB_INITDB_ROOT_USERNAME=admin
+export MONGODB_INITDB_ROOT_PASSWORD='change-me'
+export MONGO_DB_URI='mongodb://admin:change-me@localhost:27017/?authSource=admin&directConnection=true'
+export MONGO_DB_NAME=travel-agent
+```
+
+AWS Bedrock credentials should come from your normal local AWS setup (`~/.aws`, `AWS_PROFILE`, or environment variables), not from repository files.
 
 ### Running Locally
 

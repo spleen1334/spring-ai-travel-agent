@@ -222,7 +222,7 @@ services:
     environment:
       MONGO_INITDB_DATABASE: travel-agent
       MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: secret
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_INITDB_ROOT_PASSWORD:-change-me}
 ```
 
 The full source code of the `docker-compose.yml` file can be found
